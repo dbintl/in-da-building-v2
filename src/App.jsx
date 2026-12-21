@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase, supabaseConfigured } from './supabaseClient.js';
 import { HERO_IMAGE } from './heroImage.js';
 import { HERO_VIDEO } from './heroVideo.js';
+import { BG_IMAGE, LEGAL_IMAGE, MEDIA_IMAGE, HEALING_IMAGE } from './aiGraphics.js';
+const FLOOR_IMAGES = { f01: LEGAL_IMAGE, f05: MEDIA_IMAGE, f07: HEALING_IMAGE };
 import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS } from './data.js';
 
 function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch{ return fallback; } }
@@ -174,7 +176,7 @@ export default function App(){
   }
 
   return (
-  <div className="page">
+  <div className="page" style={{backgroundImage:`linear-gradient(rgba(5,5,8,.86),rgba(5,5,8,.94) 55%,rgba(5,5,8,.98)),url(${BG_IMAGE})`}}>
     <header className="header">
       <a className="brand" href="#top"><span className="brand-icon">🏙️</span>
         <span><strong>IN DA BUILDING</strong><small>VIRTUAL SKYSCRAPER</small></span></a>
@@ -227,6 +229,7 @@ export default function App(){
         <div className="grid">
           {floors.map(f=>(
             <article key={f.id} className="card floor-card" style={{'--c':f.color}}>
+              {FLOOR_IMAGES[f.id] && <img className="floor-img" src={FLOOR_IMAGES[f.id]} alt={f.title+" inside the building"} loading="lazy"/>}
               <div className="floor-top"><span className="floor-num">{f.num}</span><span className="badge">VIP READY</span></div>
               <p className="eyebrow" style={{color:f.color}}>{f.cat}</p>
               <h3>{f.icon} {f.title}</h3>
