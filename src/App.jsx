@@ -5,7 +5,8 @@ import { HERO_VIDEO } from './heroVideo.js';
 import { BG_IMAGE, LEGAL_IMAGE, MEDIA_IMAGE, HEALING_IMAGE } from './aiGraphics.js';
 import { BASEMENT_IMAGE, WORKFORCE_IMAGE, CIVIC_IMAGE, EDUCATION_IMAGE } from './aiGraphics2.js';
 import { FAMILY_IMAGE, BIZ_IMAGE, SPACE_IMAGE, AI_IMAGE } from './aiGraphics3.js';
-const FLOOR_IMAGES = { basement: BASEMENT_IMAGE, f01: LEGAL_IMAGE, f02: WORKFORCE_IMAGE, f03: CIVIC_IMAGE, f04: EDUCATION_IMAGE, f05: MEDIA_IMAGE, f06: FAMILY_IMAGE, f07: HEALING_IMAGE, f08: BIZ_IMAGE, f09: SPACE_IMAGE, f10: AI_IMAGE };
+import { PENTHOUSE_IMAGE, HERITAGE_IMAGE, MEMORIAL_IMAGE, SUITES_IMAGE } from './aiGraphics4.js';
+const FLOOR_IMAGES = { basement: BASEMENT_IMAGE, f01: LEGAL_IMAGE, f02: WORKFORCE_IMAGE, f03: CIVIC_IMAGE, f04: EDUCATION_IMAGE, f05: MEDIA_IMAGE, f06: FAMILY_IMAGE, f07: HEALING_IMAGE, f08: BIZ_IMAGE, f09: SPACE_IMAGE, f10: AI_IMAGE, f11: PENTHOUSE_IMAGE };
 import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS } from './data.js';
 
 function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch{ return fallback; } }
@@ -246,6 +247,7 @@ export default function App(){
       <section id="suites" className="section">
         <p className="eyebrow amber-text">BUSINESS SUITES</p>
         <h2>Your virtual suite in the tower.</h2>
+        <img className="banner-img" src={SUITES_IMAGE} alt="Business suites inside the tower" loading="lazy"/>
         <ul className="highlights cols">{SUITE_BENEFITS.map(b=><li key={b}>✦ {b}</li>)}</ul>
         <div className="grid">
           {SUITES.map(s=><article key={s.name} className="card"><h3>🏢 {s.name}</h3><p>{s.desc}</p></article>)}
@@ -272,6 +274,7 @@ export default function App(){
         <p className="eyebrow amber-text">HERITAGE</p>
         <h2>Rooted in Maine. Built for everywhere.</h2>
         <div className="row wrap">{HERITAGE.map(h=><button key={h.id} className={heritage.id===h.id?'pill active':'pill'} onClick={()=>setHeritage(h)}>{h.tab}</button>)}</div>
+        <img className="banner-img" src={HERITAGE_IMAGE} alt="Lewiston Maine mills and canal at golden hour" loading="lazy"/>
         <article className="card heritage"><h3>🏛️ {heritage.title}</h3><p>{heritage.body}</p></article>
       </section>
 
@@ -287,6 +290,7 @@ export default function App(){
         </article>
 
         <h3 className="subhead">🕯️ Memorial Sanctuary</h3>
+        <img className="banner-img" src={MEMORIAL_IMAGE} alt="Memorial sanctuary candles" loading="lazy"/>
         <div className="grid">
           {tributes.map((t,i)=>(
             <article key={i} className="card tribute"><h4>{t.name}</h4><p>{t.note}</p>
