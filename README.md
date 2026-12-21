@@ -43,3 +43,18 @@ Note: free Supabase projects pause after ~1 week of inactivity — restoring is 
 - Community directory: artist/mentor/fan profiles and collaboration requests
 - Storefront listings table + checkout
 - Intro music, richer building visuals/avatars
+
+## V2 (Wegic-inspired redesign, 2026-12-21)
+Original code recreating the look/structure Charles liked on Wegic — no Wegic assets used.
+12 levels (Basement + Floors 01–11), floor directory with filters/detail modal/checklists,
+Business Suites, Assistance Directory, Heritage, Accountability simulator, Memorial Sanctuary,
+VIP Waitlist, 3-step Intake + Avatar Builder, Supabase email auth.
+
+### Placeholders needing Charles's real data
+- Assistance Directory entries marked "(sample)" in `src/data.js` — replace with verified
+  local resources and real contact info (988 lifeline entry is real).
+- Supabase `waitlist` table (columns: first_name, last_name, email, joining_as,
+  floor_interest) — create it in Supabase so waitlist sign-ups save server-side;
+  until then they save to the visitor's device with a graceful message.
+- Suite pricing (currently "shared with beta invitations"), partner/sponsor details,
+  memorial tribute moderation (currently device-local), profile sync to Supabase.
