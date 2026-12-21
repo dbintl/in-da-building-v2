@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { supabase, supabaseConfigured } from './supabaseClient.js';
+import { HERO_IMAGE } from './heroImage.js';
 import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS } from './data.js';
 
 function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch{ return fallback; } }
@@ -201,7 +202,10 @@ export default function App(){
             <div className="bar"><i style={{width:pct+'%'}}/></div></div>
           {avatar.name && <p className="muted">{avatar.emoji} Welcome, {avatar.name}</p>}
         </div>
-        <Tower onPick={setSelected} progress={progress}/>
+        <div className="hero-visual">
+          <img className="hero-img" src={HERO_IMAGE} alt="In Da Building tower at night, each floor glowing a different color with people inside"/>
+          <Tower onPick={setSelected} progress={progress}/>
+        </div>
       </section>
 
       <section id="vision" className="section mission">
