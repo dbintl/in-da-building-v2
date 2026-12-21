@@ -7,7 +7,7 @@ import { BASEMENT_IMAGE, WORKFORCE_IMAGE, CIVIC_IMAGE, EDUCATION_IMAGE } from '.
 import { FAMILY_IMAGE, BIZ_IMAGE, SPACE_IMAGE, AI_IMAGE } from './aiGraphics3.js';
 import { PENTHOUSE_IMAGE, HERITAGE_IMAGE, MEMORIAL_IMAGE, SUITES_IMAGE } from './aiGraphics4.js';
 const FLOOR_IMAGES = { basement: BASEMENT_IMAGE, f01: LEGAL_IMAGE, f02: WORKFORCE_IMAGE, f03: CIVIC_IMAGE, f04: EDUCATION_IMAGE, f05: MEDIA_IMAGE, f06: FAMILY_IMAGE, f07: HEALING_IMAGE, f08: BIZ_IMAGE, f09: SPACE_IMAGE, f10: AI_IMAGE, f11: PENTHOUSE_IMAGE };
-import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS } from './data.js';
+import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS, MEMBERSHIPS, PARTNERSHIPS } from './data.js';
 
 function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch{ return fallback; } }
 function save(key, value){ try{ localStorage.setItem(key, JSON.stringify(value)); }catch{} }
@@ -244,6 +244,36 @@ export default function App(){
         </div>
       </section>
 
+
+      <section id="membership" className="section">
+        <p className="eyebrow amber-text">MEMBERSHIP</p>
+        <h2>Emergency help is free. Membership builds the future.</h2>
+        <p className="muted">Crisis and emergency assistance never requires a membership. Paid tiers unlock deeper access, tools, and visibility inside the tower.</p>
+        <div className="grid">
+          {MEMBERSHIPS.map(m=>(
+            <article key={m.name} className="card floor-card" style={{'--c':m.color}}>
+              <p className="eyebrow" style={{color:m.color}}>{m.icon} {m.name}</p>
+              <p className="price">{m.price}<span>{m.per}</span></p>
+              <p>{m.desc}</p>
+              <ul className="highlights">{m.features.map(f=><li key={f}>✦ {f}</li>)}</ul>
+              <a className="btn amber" href="#waitlist">{m.price==='FREE'?'Get Emergency Help':'Join '+m.name}</a>
+            </article>
+          ))}
+        </div>
+        <h3 className="subhead">🤝 Strategic Partnership Deals</h3>
+        <div className="grid">
+          {PARTNERSHIPS.map(p=>(
+            <article key={p.name} className="card">
+              <h3>{p.name}</h3>
+              <p className="price">{p.price}<span>{p.per}</span></p>
+              <p>{p.desc}</p>
+              <ul className="highlights">{p.features.map(f=><li key={f}>✦ {f}</li>)}</ul>
+              <a className="btn outline" href="#waitlist">Start Partnership</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section id="suites" className="section">
         <p className="eyebrow amber-text">BUSINESS SUITES</p>
         <h2>Your virtual suite in the tower.</h2>
@@ -252,7 +282,7 @@ export default function App(){
         <div className="grid">
           {SUITES.map(s=><article key={s.name} className="card"><h3>🏢 {s.name}</h3><p>{s.desc}</p></article>)}
         </div>
-        <p className="muted">Suite pricing is shared with beta invitations. Interested in a suite or partnership?</p>
+        <p className="muted">Suite and partnership pricing is listed above. Interested in a suite or partnership?</p>
         <a className="btn amber" href="#waitlist">Request a Suite Invitation</a>
       </section>
 

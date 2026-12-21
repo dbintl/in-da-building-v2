@@ -89,18 +89,21 @@ export const FLOORS = [
 ];
 
 export const FILTERS = ['All 12 Levels','Core & Civic','Workforce & Business','Creative & Wellness','Tech, AI & Executive'];
-export const NAV = [['Vision','#vision'],['The Floors','#floors'],['Business Suites','#suites'],['Assistance','#assistance'],['Heritage','#heritage'],['Accountability','#accountability'],['VIP Waitlist','#waitlist']];
+export const NAV = [['Vision','#vision'],['The Floors','#floors'],['Membership','#membership'],['Business Suites','#suites'],['Assistance','#assistance'],['Heritage','#heritage'],['Accountability','#accountability'],['VIP Waitlist','#waitlist']];
 
-// SAMPLE assistance data — replace with verified local resources before launch.
-// No invented phone numbers/addresses for real organizations; 988 is the
-// well-known national Suicide & Crisis Lifeline.
+// Verified assistance resources — checked Dec 21, 2026 against provider/state sources.
 export const RESOURCES = [
-  { name:'988 Suicide & Crisis Lifeline', region:'Nationwide & Tablets', cat:'Mental Health', desc:'Free, confidential, 24/7 crisis support. Call or text 988.', contact:'Call/text 988' },
-  { name:'Legal Aid Intake (sample)', region:'Lewiston/Androscoggin', cat:'Legal', desc:'Sample entry — civil legal help intake for the Lewiston area.', contact:'Add verified contact' },
-  { name:'Workforce Center (sample)', region:'Portland/Cumberland', cat:'Workforce', desc:'Sample entry — job search, training, and employer services.', contact:'Add verified contact' },
-  { name:'Benefits Navigation (sample)', region:'Augusta/Kennebec', cat:'Public Assistance', desc:'Sample entry — help applying for state and federal benefits.', contact:'Add verified contact' },
-  { name:'Reentry Support (sample)', region:'Nationwide & Tablets', cat:'Reentry', desc:'Sample entry — reentry planning accessible from facility tablets.', contact:'Add verified contact' },
-  { name:'Family Resource Hub (sample)', region:'Lewiston/Androscoggin', cat:'Family', desc:'Sample entry — parenting, youth, and family support.', contact:'Add verified contact' },
+  { name:'988 Suicide & Crisis Lifeline', region:'Nationwide & Tablets', cat:'Mental Health', desc:'Free, confidential, 24/7 crisis support anywhere in the US.', contact:'Call or text 988' },
+  { name:'211 Maine', region:'Nationwide & Tablets', cat:'Public Assistance', desc:'Free 24/7 helpline connecting Maine residents to housing, food, utilities, healthcare and local services.', contact:'Dial 211 · Text ZIP to 898-211 · 1-877-463-6207' },
+  { name:'Maine Crisis Line', region:'Nationwide & Tablets', cat:'Mental Health', desc:'24/7 statewide crisis response for behavioral health crisis or thoughts of suicide/self-harm.', contact:'1-888-568-1112' },
+  { name:'Pine Tree Legal Assistance — Lewiston', region:'Lewiston/Androscoggin', cat:'Legal', desc:'Free civil legal help for low-income residents of Androscoggin, Oxford and Franklin counties. 95 Park Street, 3rd Floor, Lewiston, ME 04243.', contact:'(207) 784-1558 · Legal help line (207) 942-8322' },
+  { name:'Community Concepts — Lewiston', region:'Lewiston/Androscoggin', cat:'Public Assistance', desc:'Community action agency: heating/fuel assistance, housing counseling, financial coaching. 240 Bates Street, Lewiston, ME 04240.', contact:'(207) 795-4065 · 1-800-866-5588' },
+  { name:'Lewiston Housing Authority', region:'Lewiston/Androscoggin', cat:'Family', desc:'Public housing and Housing Choice Vouchers (Section 8). 86 Lisbon Street, Lewiston, ME 04240.', contact:'(207) 783-1423' },
+  { name:'Good Shepherd Food Bank — Auburn', region:'Lewiston/Androscoggin', cat:'Family', desc:'Maine food bank network; call for the nearest pantry/distribution. 3121 Hotel Road, Auburn, ME 04211.', contact:'(207) 782-3554' },
+  { name:'Preble Street — Portland', region:'Portland/Cumberland', cat:'Reentry', desc:'Barrier-free services for homelessness, housing, hunger and poverty; shelters, meals, outreach.', contact:'(207) 775-0026 · Outreach ext. 1880' },
+  { name:'The Opportunity Alliance', region:'Portland/Cumberland', cat:'Public Assistance', desc:'Cumberland County community action agency: heating assistance, housing, Head Start, crisis and 211 services. 50 Lydia Lane, South Portland, ME 04106.', contact:'Access & Intake (207) 523-5049 · HEAP (207) 553-5900' },
+  { name:'KVCAP — Kennebec Valley Community Action', region:'Augusta/Kennebec', cat:'Public Assistance', desc:'Energy assistance, housing, transportation and family programs for Kennebec & Somerset counties. Augusta office: 22 Armory Street, Augusta, ME 04330.', contact:'1-800-542-8227 · (207) 859-1500 · Augusta (207) 622-4761' },
+  { name:'Maine DHHS — Benefits (OFI)', region:'Augusta/Kennebec', cat:'Public Assistance', desc:'SNAP, TANF and MaineCare eligibility and applications. Mon–Fri 7am–4pm; apply at MyMaineConnection.gov.', contact:'1-855-797-4357' },
 ];
 export const REGIONS = ['All','Lewiston/Androscoggin','Portland/Cumberland','Augusta/Kennebec','Nationwide & Tablets'];
 export const RCATS = ['All','Legal','Workforce','Public Assistance','Mental Health','Reentry','Family'];
@@ -128,3 +131,18 @@ export const SUITES = [
   { name:'Penthouse Sponsor', desc:'Top-of-tower partnership visibility that funds free access on every floor below.' },
 ];
 export const SUITE_BENEFITS = ['Virtual office presence inside the tower','Direct connection to residents & talent','Booking, messaging & showcase tools','Part of a nationwide, tablet-accessible ecosystem'];
+
+export const MEMBERSHIPS = [
+  { name:'Emergency Help', price:'FREE', per:'always', color:'#22c55e', icon:'🆘', desc:'No one is turned away in crisis. Emergency assistance, crisis lines, and resource routing are free for everyone — no membership required.', features:['988 & Maine Crisis Line routing','211 Maine resource connection','Emergency assistance directory','Basement intake & floor routing'] },
+  { name:'Standard', price:'$9.99', per:'/month', color:'#b8b8bd', icon:'🏢', desc:'Your everyday key to the building.', features:['Access to all 12 floors','Avatar & resident profile','Starter checklists & progress','Community & Family floor'] },
+  { name:'Copper', price:'$19.99', per:'/month', color:'#d97742', icon:'🟠', desc:'For residents building momentum.', features:['Everything in Standard','Workforce & training priority','Education & courses access','Talent & Media showcase'] },
+  { name:'Gold', price:'$49.99', per:'/month', color:'#f5b301', icon:'🥇', desc:'For builders, creators, and entrepreneurs.', features:['Everything in Copper','Entrepreneurship & Small Business suite tools','AI Career Hub & Tech Incubator','Priority partner introductions'] },
+  { name:'Platinum', price:'$99.99', per:'/month', color:'#e5e7eb', icon:'👑', desc:'Top-of-tower access and visibility.', features:['Everything in Gold','Penthouse Executive Lounge access','Elite Partnerships network','Featured resident/business spotlight'] },
+];
+
+export const PARTNERSHIPS = [
+  { name:'Community Partner', price:'$299', per:'/month', desc:'Nonprofits and local organizations serving residents inside the building.', features:['Civic Hub presence on relevant floors','Resource listing in Assistance Directory','Resident referral routing'] },
+  { name:'Strategic Partner', price:'$999', per:'/month', desc:'Employers, training providers, and service organizations building a pipeline.', features:['Employer/partner suite in the tower','Workforce pipeline from Floor 02','Co-branded programs & events','Quarterly impact reporting'] },
+  { name:'Civic & Anchor Partner', price:'$2,499', per:'/month', desc:'Agencies, institutions, and anchor sponsors powering whole floors.', features:['Named floor/program sponsorship','Penthouse partnership visibility','Multi-region & tablet-access rollout','Dedicated partnership manager'] },
+  { name:'Founding Annual Deal', price:'$9,999', per:'/year', desc:'Limited founding strategic partnership — lock founding pricing for the first year.', features:['Strategic Partner benefits included','Founding Partner recognition','First access to new floors & markets'] },
+];
