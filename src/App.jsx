@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { supabase, supabaseConfigured } from './supabaseClient.js';
 import { HERO_IMAGE } from './heroImage.js';
+import { HERO_VIDEO } from './heroVideo.js';
 import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS } from './data.js';
 
 function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch{ return fallback; } }
@@ -203,7 +204,7 @@ export default function App(){
           {avatar.name && <p className="muted">{avatar.emoji} Welcome, {avatar.name}</p>}
         </div>
         <div className="hero-visual">
-          <img className="hero-img" src={HERO_IMAGE} alt="In Da Building tower at night, each floor glowing a different color with people inside"/>
+          <video className="hero-img" src={HERO_VIDEO} poster={HERO_IMAGE} autoPlay muted loop playsInline aria-label="In Da Building tower at night, each floor glowing a different color with people inside"/>
           <Tower onPick={setSelected} progress={progress}/>
         </div>
       </section>
