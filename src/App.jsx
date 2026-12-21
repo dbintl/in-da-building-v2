@@ -3,7 +3,8 @@ import { supabase, supabaseConfigured } from './supabaseClient.js';
 import { HERO_IMAGE } from './heroImage.js';
 import { HERO_VIDEO } from './heroVideo.js';
 import { BG_IMAGE, LEGAL_IMAGE, MEDIA_IMAGE, HEALING_IMAGE } from './aiGraphics.js';
-const FLOOR_IMAGES = { f01: LEGAL_IMAGE, f05: MEDIA_IMAGE, f07: HEALING_IMAGE };
+import { BASEMENT_IMAGE, WORKFORCE_IMAGE, CIVIC_IMAGE, EDUCATION_IMAGE } from './aiGraphics2.js';
+const FLOOR_IMAGES = { basement: BASEMENT_IMAGE, f01: LEGAL_IMAGE, f02: WORKFORCE_IMAGE, f03: CIVIC_IMAGE, f04: EDUCATION_IMAGE, f05: MEDIA_IMAGE, f07: HEALING_IMAGE };
 import { FLOORS, FILTERS, NAV, RESOURCES, REGIONS, RCATS, HERITAGE, SCENARIOS, SUITES, SUITE_BENEFITS } from './data.js';
 
 function load(key, fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch{ return fallback; } }

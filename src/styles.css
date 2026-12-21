@@ -110,3 +110,12 @@ label{display:block;font-weight:700;margin:12px 0}
 .page{background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
 .floor-img{width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:14px;border:1px solid #333;box-shadow:0 12px 34px rgba(0,0,0,.55)}
 .card{background:rgba(16,16,19,.88);backdrop-filter:blur(6px)}
+
+/* Wegic-style polish */
+.section{border-top:1px solid rgba(255,255,255,.08);margin-top:26px}
+.floor-card{overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.floor-card:hover{transform:translateY(-4px)}
+.floor-img{height:200px}
+.badge{background:rgba(245,179,1,.14);color:var(--amber2);border:1px solid rgba(245,179,1,.45);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.btn{border-radius:999px}
+.hero h1{text-shadow:0 0 54px rgba(245,179,1,.28)}
