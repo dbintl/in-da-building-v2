@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In Da Building — Beta Testers</title>
+<style>body{margin:0;background:#07080d;color:#fff;font-family:system-ui}main{max-width:640px;margin:auto;padding:24px}h1{color:#f5c542}label{display:block;margin:14px 0 4px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;box-sizing:border-box}button{margin-top:20px;width:100%;padding:16px;border:0;border-radius:999px;background:#f5c542;font-weight:800;font-size:18px}</style></head>
+<body><main><h1>🏙️ In Da Building Beta</h1><p>100 founding testers worldwide. Play Outside missions, MC Studio, memorials, tenant doors. Founding badge + 500 XP. Emergency help always free. Under 18 = Safe Mode.</p>
+<form id=f>
+<label>Name / gamer tag<input name=name></label>
+<label>Email *<input name=email type=email required></label>
+<label>City / country<input name=city></label>
+<label>Age group<select name=age_group><option>18+</option><option>Under 18 (Safe Mode)</option></select></label>
+<label>Device<select name=device><option>Android</option><option>iPhone</option><option>Computer</option><option>Tablet</option></select></label>
+<label>What will you test?<select name=testing><option>Outside missions</option><option>MC Studio</option><option>Memorials</option><option>Tenant Doors</option><option>Help resources</option><option>Everything</option></select></label>
+<label>Business owner? Want a tenant door?<select name=tenant_interest><option>No</option><option>Yes</option></select></label>
+<label>One thing you want to see<textarea name=feedback></textarea></label>
+<button>Join Beta</button><p id=msg></p></form>
+<p><a style="color:#f5c542" href="./">Play now</a> · <a style="color:#f5c542" href="https://indabuildingapp.com">indabuildingapp.com</a></p></main>
+<script>
+const URL_="https://pkazzmuxohkxqwahjrnv.supabase.co/rest/v1/beta_testers";
+const KEY="sb_publishable_tuUACtV47sZxQ22T9uhlxA_mWQvvk3b";
+f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));msg.textContent="Sending…";
+try{const r=await fetch(URL_,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
+msg.textContent=r.ok?"You're in, Founder. Check email for updates. Rise floor by floor.":"Saved on this device — table activating soon, email charles@indabuildingapp.com to confirm.";
+if(!r.ok)localStorage.setItem("idb-beta",JSON.stringify(d));}catch(_){localStorage.setItem("idb-beta",JSON.stringify(d));msg.textContent="Saved on this device — email charles@indabuildingapp.com to confirm.";}};
+</script></body></html>
