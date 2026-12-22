@@ -1,0 +1,11 @@
+IN DA BUILDING — AUDIO SLOTS (see AUDIO.md in project root)
+
+daughter-intro.mp3  <- Charles's daughter saying "In Da Building".
+                       Waiting for Charles to send the recording.
+                       Missing file is handled gracefully (music still starts).
+
+instrumental.mp3    <- Optional licensed/owned instrumental. If present,
+                       it automatically takes precedence over the original
+                       royalty-free boom-bap placeholder loop.
+                       Do NOT drop in the Mobb Deep recording for public
+                       deploy without a license from the rights holders.
