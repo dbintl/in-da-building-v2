@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>In Da Building — Beta Testers</title>
 <style>body{margin:0;background:#07080d;color:#fff;font-family:system-ui}main{max-width:640px;margin:auto;padding:24px}h1{color:#f5c542}label{display:block;margin:14px 0 4px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;box-sizing:border-box}button{margin-top:20px;width:100%;padding:16px;border:0;border-radius:999px;background:#f5c542;font-weight:800;font-size:18px}</style></head>
-<body><main><h1>🏙️ In Da Building Beta</h1><p>100 founding testers worldwide. Play Outside missions, MC Studio, memorials, tenant doors. Founding badge + 500 XP. Emergency help always free. Under 18 = Safe Mode.</p>
+<body><main><h1>🏙️ In Da Building Beta</h1><p>100 founding testers worldwide. Play Outside missions, MC Studio, memorials, tenant doors. Founding badge + 500 XP. Emergency help always free: danger call <a style="color:#f5c542" href="tel:911">911</a>, crisis call/text <a style="color:#f5c542" href="tel:988">988</a>. Under 18 = Safe Mode. Business? <a style="color:#f5c542" href="./#tenant-doors">Claim a space</a>.</p>
 <form id=f>
 <label>Name / gamer tag<input name=name></label>
 <label>Email *<input name=email type=email required></label>
@@ -11,13 +11,20 @@
 <label>What will you test?<select name=testing><option>Outside missions</option><option>MC Studio</option><option>Memorials</option><option>Tenant Doors</option><option>Help resources</option><option>Everything</option></select></label>
 <label>Business owner? Want a tenant door?<select name=tenant_interest><option>No</option><option>Yes</option></select></label>
 <label>One thing you want to see<textarea name=feedback></textarea></label>
-<button>Join Beta</button><p id=msg></p></form>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty<input name=idb_hp tabindex=-1 autocomplete=off></label></div>
+<button id=btn>Join Beta — Free</button><p id=msg role="status" aria-live="polite"></p></form>
 <p><a style="color:#f5c542" href="./">Play now</a> · <a style="color:#f5c542" href="https://indabuildingapp.com">indabuildingapp.com</a></p></main>
 <script>
 const URL_="https://pkazzmuxohkxqwahjrnv.supabase.co/rest/v1/beta_testers";
 const KEY="sb_publishable_tuUACtV47sZxQ22T9uhlxA_mWQvvk3b";
-f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));msg.textContent="Sending…";
+f.onsubmit=async e=>{e.preventDefault();if(btn.disabled)return;const d=Object.fromEntries(new FormData(f));if(d.idb_hp){msg.textContent="Thanks — received.";return;}delete d.idb_hp;
+const now=Date.now(),log=JSON.parse(localStorage.getItem("idb-beta-guard")||"[]").filter(t=>now-t<3600000);
+if(log.length&&now-log[log.length-1]<8000){msg.textContent="Just sent — give it a few seconds.";return;}
+if(log.length>=6){msg.textContent="Lots of signups from this device — email charles@indabuildingapp.com.";return;}
+log.push(now);localStorage.setItem("idb-beta-guard",JSON.stringify(log));
+for(const k in d)if(typeof d[k]==="string")d[k]=d[k].trim().slice(0,k==="feedback"?1000:160);
+d.email=d.email.toLowerCase();d.status="new";btn.disabled=true;btn.textContent="Sending…";msg.textContent="Sending…";
 try{const r=await fetch(URL_,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(d)});
-msg.textContent=r.ok?"You're in, Founder. Check email for updates. Rise floor by floor.":"Saved on this device — table activating soon, email charles@indabuildingapp.com to confirm.";
-if(!r.ok)localStorage.setItem("idb-beta",JSON.stringify(d));}catch(_){localStorage.setItem("idb-beta",JSON.stringify(d));msg.textContent="Saved on this device — email charles@indabuildingapp.com to confirm.";}};
+msg.textContent=r.ok?"You're in, Founder — your signup landed in beta_testers. Watch your email for updates. Rise floor by floor.":"Saved on this device — sync did not land, email charles@indabuildingapp.com to confirm.";btn.textContent=r.ok?"Joined ✓":"Join Beta — Free";btn.disabled=r.ok;
+if(!r.ok)localStorage.setItem("idb-beta",JSON.stringify(d));}catch(_){localStorage.setItem("idb-beta",JSON.stringify(d));msg.textContent="Saved on this device — email charles@indabuildingapp.com to confirm.";btn.disabled=false;btn.textContent="Join Beta — Free";}};
 </script></body></html>
